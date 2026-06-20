@@ -1,0 +1,44 @@
+@startuml Library
+class Library {
+    - name: string
+    - books: set<Book>
+    - readers: set<Reader>
+    + addBook(book: Book)
+    + register(reader: Reader)
+}
+class Author {
+    - id: int
+    - firstName: string
+    - lastName: string
+    + getFullName()
+}
+class Book {
+    - isbn: string
+    - title: string
+    - yearRelease: int
+    - authors: set<Author>
+    - isAvailable: boolean
+    + checkAvailability()
+    + borrowBy(reader: Reader, loanDate: Date)
+}
+class Reader {
+    - cardNumber: int
+    - name: string
+    - contactInfo: string
+    + borrowBook(book: Book, date: Date)
+    + returnBook(loan: Loan)
+}
+class Loan {
+    - book: Book
+    - reader: Reader
+    - borrowDate: Date
+    - dueDate: Date
+    - returnDate: Date?
+    + markReturned(returnedOn: Date)
+}
+Library "0..1" -- "1..*" Book : содержит
+Book "1..*" -- "1..*" Author : написано
+Reader "1..*" -- "0..*" Loan : берет в долг
+Loan "1" -- "1" Book : касается книги
+Loan "1" -- "1" Reader : выдан читателю
+@enduml
